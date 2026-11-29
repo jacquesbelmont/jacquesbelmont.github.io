@@ -1,4 +1,4 @@
-# jacquesbelmont.com
+# jacquesbelmont.github.io
 
 Novo site pessoal de Jacques Belmont: engenharia de software, inteligência artificial, projetos acadêmicos e publicações científicas.
 
@@ -16,7 +16,7 @@ npm run build
 
 O workflow `.github/workflows/deploy.yml` compila e publica o site no GitHub Pages. Configurar em **Settings → Pages → Build and deployment → GitHub Actions**.
 
-Prévia planejada: https://jacquesbelmont.github.io/jacquesbelmont.com/
+Endereço do site pessoal: https://jacquesbelmont.github.io/
 
 O deploy só estará disponível após compilação e configuração bem-sucedidas. O repositório `jacquesbelmont/site`, o domínio e o DNS **não são modificados**.
 
@@ -34,4 +34,4 @@ Substituir a fotografia ilustrativa por retrato autorizado, adicionar URL de ví
 
 ### Verificação
 
-O código foi enviado sem execução local de `npm run build` porque as dependências npm não puderam ser instaladas neste ambiente; o GitHub Actions é responsável pela primeira compilação verificável. O workflow utiliza `npm install`; após gerar e versionar `package-lock.json`, trocar para `npm ci`.
+O GitHub Actions compila o site e verifica por HTTP a homepage e as páginas internas após cada deploy. O workflow utiliza `npm install`; após gerar e versionar `package-lock.json`, trocar para `npm ci`.

@@ -34,3 +34,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify public pages
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          for path in "" projetos/ projetos/buscaboi/ projetos/novagente/ projetos/lunax/ projetos/aiko/ pesquisa/ publicacoes/ artigos/ curriculo/ en/resume/ sobre/; do
+            url="${SITE_URL%/}/${path}"
+            echo "Checking $url"
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 3 --max-time 20 "$url" -o /tmp/site-page.html
+            grep -qi '<title>' /tmp/site-page.html
+          done
