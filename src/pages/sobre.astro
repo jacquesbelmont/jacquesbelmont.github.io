@@ -1,4 +1,34 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { aboutPhotos } from '../data/aboutPhotos';
 ---
-<BaseLayout title="Sobre | Jacques Belmont"><section class="page"><p class="eyebrow">Sobre</p><h1>Construir, pesquisar, aprender.</h1><p class="lead">Sou Jacques Belmont.</p><p class="muted">Atuo com engenharia de software, infraestrutura e inteligência artificial, conectando projetos práticos e pesquisa aplicada.</p><article><h2>Vídeo de apresentação</h2><p class="muted">O vídeo de apresentação no YouTube será incorporado após a confirmação do link oficial.</p></article><a class="more" href="curriculo/">Currículo completo →</a></section></BaseLayout>
+<BaseLayout title="Sobre | Jacques Belmont" description="Minha trajetória em tecnologia, comunidades, eventos e aprendizado.">
+  <section class="page about-hero">
+    <div class="about-hero-copy">
+      <p class="eyebrow">Sobre mim</p>
+      <h1>Uma trajetória construída com tecnologia e comunidade<span class="dot">.</span></h1>
+      <p class="lead">Sou Jacques Belmont, profissional de tecnologia com interesse em engenharia de software, inteligência artificial e pesquisa aplicada.</p>
+      <p class="muted">Minha história também passa por eventos, competições, encontros técnicos e comunidades de desenvolvedores. Acredito no aprendizado contínuo e na construção de soluções para problemas reais.</p>
+      <div class="hero-actions"><a class="button primary" href="curriculo/">Ver currículo →</a><a class="button" href="projetos/">Explorar projetos</a></div>
+    </div>
+    <div class="about-hero-stack">
+      <figure class="hero-memory-card large"><img src={aboutPhotos[0].src} alt={aboutPhotos[0].title} width={aboutPhotos[0].width} height={aboutPhotos[0].height} loading="eager" decoding="async"/></figure>
+      <figure class="hero-memory-card small floating-card"><img src={aboutPhotos[3].src} alt={aboutPhotos[3].title} width={aboutPhotos[3].width} height={aboutPhotos[3].height} loading="lazy" decoding="async"/></figure>
+    </div>
+  </section>
+  <section class="section memories-section" aria-labelledby="memories-title">
+    <div class="section-title"><div><p class="eyebrow">Arquivo pessoal</p><h2 id="memories-title">Momentos da minha trajetória</h2><p class="muted">Registros de eventos, comunidades e experiências em tecnologia.</p></div></div>
+    <div class="memories-masonry">
+      {aboutPhotos.map(photo => (
+        <figure class="memory-card">
+          <a href={photo.src} target="_blank" rel="noopener" aria-label={`Ampliar foto: ${photo.title}`}>
+            <img src={photo.src} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async"/>
+            <span class="photo-expand" aria-hidden="true">↗</span>
+          </a>
+          <figcaption><span class="memory-tag">{photo.tag}</span><strong>{photo.title}</strong><p>{photo.caption}</p></figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+  <section class="section story-layout"><div><p class="eyebrow">Hoje</p><h2>Engenharia, IA e pesquisa</h2><p class="muted">Conecto experiência prática, desenvolvimento de produtos e estudos em inteligência artificial e visão computacional.</p></div><div class="timeline-list"><article class="timeline-item"><span class="timeline-index">01</span><div><h3>Projetos profissionais</h3><p><a class="more" href="projetos/">Conheça os trabalhos selecionados →</a></p></div></article><article class="timeline-item"><span class="timeline-index">02</span><div><h3>Pesquisa e produção acadêmica</h3><p><a class="more" href="pesquisa/">Explore as linhas de pesquisa →</a></p></div></article></div></section>
+</BaseLayout>

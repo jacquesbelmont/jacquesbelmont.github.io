@@ -1,42 +1,163 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import {projects} from '../data/projects';
+import { projects } from '../data/projects';
+import { aboutPhotos } from '../data/aboutPhotos';
+const storyPreview = aboutPhotos.slice(0, 3);
 ---
 <BaseLayout>
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-content">
-      <p class="eyebrow">Engenharia · Inteligência Artificial · Pesquisa</p>
+  <section class="hero hero-polished" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Tecnologia · IA · Pesquisa aplicada</p>
       <h1 id="hero-title">Jacques Belmont<span class="dot">.</span></h1>
-      <p class="lead">Construo tecnologia que resolve problemas reais.</p>
-      <p class="muted introduction">Engenheiro de soluções, desenvolvedor e pesquisador em formação contínua. Trabalho com sistemas, agentes de IA e pesquisa aplicada.</p>
-      <div class="actions">
-        <a class="button primary" href="#projetos">Conheça meus projetos ↗</a>
-        <a class="button" href="curriculo/">Ver currículo</a>
+      <p class="lead">Desenvolvimento, Inteligência Artificial e Pesquisa Aplicada.</p>
+      <p class="muted introduction">
+        Construo soluções de software, exploro novas tecnologias em IA e transformo pesquisa em aplicações reais de impacto.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button primary" href="/#projetos">Projetos →</a>
+        <a class="button" href="curriculo/">Currículo online</a>
         <a class="button" href="sobre/">Sobre mim</a>
       </div>
+
+      <div class="hero-metrics" aria-label="Destaques da trajetória">
+        <div>
+          <strong>15+</strong>
+          <span>Anos em tecnologia</span>
+        </div>
+        <div>
+          <strong>IA + Software</strong>
+          <span>Projetos reais e pesquisa</span>
+        </div>
+        <div>
+          <strong>Comunidade</strong>
+          <span>Eventos, networking e aprendizado contínuo</span>
+        </div>
+      </div>
     </div>
-    <div class="portrait" role="img" aria-label="Local reservado para fotografia profissional de Jacques Belmont">
-      <div class="portrait-inner"><span>JB</span><small>Retrato profissional a inserir</small></div>
+
+    <div class="portrait-panel">
+      <div class="portrait-card photo-feature">
+        <img
+          src={aboutPhotos[0].src}
+          alt="Registro do acervo pessoal em ambiente com a marca Google"
+          width={aboutPhotos[0].width}
+          height={aboutPhotos[0].height}
+          loading="eager"
+          decoding="async"
+        />
+        <div class="portrait-overlay">
+          <span class="badge">Arquivo pessoal · trajetória</span>
+          <strong>Experiências no ecossistema de tecnologia</strong>
+        </div>
+      </div>
     </div>
   </section>
-  <section class="expertise" aria-label="Áreas de atuação">
-    <div class="expertise-item"><span class="symbol" aria-hidden="true">⌘</span><strong>Engenharia de Software</strong><small>Sistemas e infraestrutura</small></div>
-    <div class="expertise-item"><span class="symbol" aria-hidden="true">✧</span><strong>Inteligência Artificial</strong><small>Agentes e visão computacional</small></div>
-    <div class="expertise-item"><span class="symbol" aria-hidden="true">⚗</span><strong>Pesquisa Aplicada</strong><small>Experimentação e publicação</small></div>
-    <div class="expertise-item"><span class="symbol" aria-hidden="true">◇</span><strong>Impacto Real</strong><small>Tecnologia em contextos reais</small></div>
+
+  <section class="expertise expertise-polished" aria-label="Áreas de atuação">
+    <article class="expertise-item">
+      <span class="symbol" aria-hidden="true">⌘</span>
+      <div>
+        <strong>Engenharia de Software</strong>
+        <small>Sistemas, infraestrutura e produtos</small>
+      </div>
+    </article>
+    <article class="expertise-item">
+      <span class="symbol" aria-hidden="true">✦</span>
+      <div>
+        <strong>Inteligência Artificial</strong>
+        <small>Modelos, agentes e visão computacional</small>
+      </div>
+    </article>
+    <article class="expertise-item">
+      <span class="symbol" aria-hidden="true">⚗</span>
+      <div>
+        <strong>Pesquisa Aplicada</strong>
+        <small>Estudos, experimentos e publicações</small>
+      </div>
+    </article>
+    <article class="expertise-item">
+      <span class="symbol" aria-hidden="true">◇</span>
+      <div>
+        <strong>Impacto Real</strong>
+        <small>Tecnologia para negócios, pesquisa e operações</small>
+      </div>
+    </article>
   </section>
+
   <section id="projetos" class="section" aria-labelledby="featured-title">
-    <div class="section-title"><h2 id="featured-title">Projetos em destaque</h2><a class="more" href="projetos/">Ver todos →</a></div>
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">Portfólio técnico</p>
+        <h2 id="featured-title">Projetos em destaque</h2>
+      </div>
+      <a class="more" href="projetos/">Ver todos os projetos →</a>
+    </div>
     <div class="projects">
-      {projects.map(project => <a class="project" style={`--glow:${project.glow}`} href={`projetos/${project.slug}/`}>
-        <span class="project-mark" aria-hidden="true">{project.mark}</span>
-        <div class="project-content"><h3>{project.title} <span aria-hidden="true">↗</span></h3><p>{project.description}</p><div class="tags">{project.tags.map(tag=><span>{tag}</span>)}</div></div>
-      </a>)}
+      {projects.map((project) => (
+        <a class="project" style={`--glow:${project.glow}`} href={`projetos/${project.slug}/`}>
+          <span class="project-mark" aria-hidden="true">{project.mark}</span>
+          <div class="project-content">
+            <h3>{project.title} <span aria-hidden="true">↗</span></h3>
+            <p>{project.description}</p>
+            <div class="tags">
+              {project.tags.map((tag) => <span>{tag}</span>)}
+            </div>
+          </div>
+        </a>
+      ))}
     </div>
   </section>
+
+  <section class="section about-preview" aria-labelledby="about-preview-title">
+    <div class="section-title">
+      <div>
+        <p class="eyebrow">Além do currículo</p>
+        <h2 id="about-preview-title">Comunidade, eventos e trajetória</h2>
+      </div>
+      <a class="more" href="sobre/">Ver página Sobre →</a>
+    </div>
+    <div class="story-preview-grid">
+      <div class="story-preview-copy">
+        <p>
+          Minha trajetória também foi construída em comunidades, eventos de tecnologia, encontros com referências do setor e muita prática.
+          Esses registros fazem parte da minha história e mostram como a tecnologia sempre esteve presente na minha vida.
+        </p>
+        <ul class="story-bullets">
+          <li>Participação em comunidades e eventos de tecnologia.</li>
+          <li>Experiências com networking, ecossistema e aprendizagem prática.</li>
+          <li>Experiências que conectam comunidade e aprendizado.</li>
+        </ul>
+      </div>
+      <div class="story-preview-photos">
+        {storyPreview.map((photo, index) => (
+          <figure class={`mini-memory mini-memory-${index + 1}`}>
+            <img src={photo.src} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+            <figcaption>
+              <span>{photo.tag}</span>
+              <strong>{photo.title}</strong>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="bottom" aria-label="Pesquisa, experiência e estudos">
-    <div><h3>Pesquisa & Publicações</h3><p class="muted">Projetos acadêmicos, investigações e artigos científicos com status editorial verificado.</p><a class="more" href="publicacoes/">Explorar publicações →</a></div>
-    <div><h3>Experiência</h3><p class="muted">Uma trajetória em tecnologia, desenvolvimento e construção de produtos.</p><a class="more" href="curriculo/">Ver trajetória →</a></div>
-    <div><h3>Diário de estudos</h3><p class="muted">Notas técnicas e aprendizados sobre IA, dados e engenharia.</p><a class="more" href="artigos/">Ler artigos →</a></div>
+    <div>
+      <h3>Pesquisa & Publicações</h3>
+      <p class="muted">Projetos acadêmicos, investigações e artigos científicos com status editorial verificado.</p>
+      <a class="more" href="publicacoes/">Explorar publicações →</a>
+    </div>
+    <div>
+      <h3>Experiência</h3>
+      <p class="muted">Trajetória em tecnologia, desenvolvimento, produto e construção de soluções.</p>
+      <a class="more" href="curriculo/">Ver trajetória →</a>
+    </div>
+    <div>
+      <h3>Diário de estudos</h3>
+      <p class="muted">Notas técnicas e aprendizados sobre IA, dados, visão computacional e engenharia.</p>
+      <a class="more" href="artigos/">Ler artigos →</a>
+    </div>
   </section>
 </BaseLayout>
