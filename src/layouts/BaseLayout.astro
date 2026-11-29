@@ -2,6 +2,9 @@
 import '../styles/global.css';
 const {title='Jacques Belmont | Engenharia, IA e Pesquisa',description='Engenharia de software, inteligência artificial e pesquisa aplicada.'}=Astro.props;
 const home=import.meta.env.BASE_URL;
+const links=[['Início',''],['Projetos','projetos/'],['Pesquisa','pesquisa/'],['Publicações','publicacoes/'],['Artigos','artigos/'],['Currículo','curriculo/'],['Sobre','sobre/']];
+const current=Astro.url.pathname.replace(/\/$/,'');
+const active=(path:string)=>path ? current===('/'+path.replace(/\/$/,''))||current.startsWith('/'+path) : current==='';
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -19,13 +22,30 @@ const home=import.meta.env.BASE_URL;
   <a class="skip" href={Astro.url.pathname + "#conteudo"}>Ir para o conteúdo</a>
   <header class="header container">
     <a class="brand" href="">JB<span class="brand-divider"> / </span> Jacques Belmont<span class="dot">.</span></a>
-    <nav class="nav" aria-label="Navegação principal">
-      <a href="">Início</a><a href="projetos/">Projetos</a><a href="pesquisa/">Pesquisa</a>
-      <a href="publicacoes/">Publicações</a><a href="artigos/">Artigos</a><a href="curriculo/">Currículo</a><a href="sobre/">Sobre</a>
+    <nav class="nav desktop-nav" aria-label="Navegação principal">
+      {links.map(([label,path])=><a href={home+path} aria-current={active(path)?'page':undefined}>{label}</a>)}
       <a class="contact" href="https://github.com/jacquesbelmont" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </nav>
+    <div class="mobile-header-actions">
+      <a class="mobile-cv" href={home+'curriculo/'}>Currículo</a>
+      <details class="mobile-menu">
+        <summary aria-label="Menu de navegação"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="menu-label">Menu</span></summary>
+        <nav class="mobile-nav" aria-label="Navegação mobile">
+          {links.map(([label,path])=><a href={home+path} aria-current={active(path)?'page':undefined}>{label}<span aria-hidden="true">→</span></a>)}
+          <a href="https://github.com/jacquesbelmont" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+      </details>
+    </div>
   </header>
   <main id="conteudo" class="container"><slot/></main>
   <footer class="footer"><div class="container">© {new Date().getFullYear()} Jacques Belmont · Engenharia, Inteligência Artificial e Pesquisa Aplicada</div></footer>
+  <script>
+    const menu=document.querySelector<HTMLDetailsElement>('.mobile-menu');
+    if(menu){
+      document.addEventListener('click',event=>{if(menu.open && event.target instanceof Node && !menu.contains(event.target))menu.open=false;});
+      document.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary')?.focus();}});
+      menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{menu.open=false;}));
+    }
+  </script>
 </body>
 </html>

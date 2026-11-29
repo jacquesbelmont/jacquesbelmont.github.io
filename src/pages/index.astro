@@ -5,7 +5,7 @@ import { aboutPhotos } from '../data/aboutPhotos';
 const storyPreview = aboutPhotos.slice(0, 3);
 ---
 <BaseLayout>
-  <section class="hero hero-polished" aria-labelledby="hero-title">
+  <section class="hero hero-polished home-hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow">Tecnologia · IA · Pesquisa aplicada</p>
       <h1 id="hero-title">Jacques Belmont<span class="dot">.</span></h1>
@@ -15,9 +15,9 @@ const storyPreview = aboutPhotos.slice(0, 3);
       </p>
 
       <div class="hero-actions">
-        <a class="button primary" href="/#projetos">Projetos →</a>
-        <a class="button" href="curriculo/">Currículo online</a>
-        <a class="button" href="sobre/">Sobre mim</a>
+        <a class="button primary" href="curriculo/">Currículo online ↗</a>
+        <a class="button" href="/#projetos">Ver projetos →</a>
+        <a class="button hero-about-link" href="sobre/">Sobre mim</a>
       </div>
 
       <div class="hero-metrics" aria-label="Destaques da trajetória">
@@ -115,29 +115,22 @@ const storyPreview = aboutPhotos.slice(0, 3);
         <p class="eyebrow">Além do currículo</p>
         <h2 id="about-preview-title">Comunidade, eventos e trajetória</h2>
       </div>
-      <a class="more" href="sobre/">Ver página Sobre →</a>
+      <a class="more" href="/sobre/#album">Ver álbum →</a>
     </div>
     <div class="story-preview-grid">
       <div class="story-preview-copy">
-        <p>
-          Minha trajetória também foi construída em comunidades, eventos de tecnologia, encontros com referências do setor e muita prática.
-          Esses registros fazem parte da minha história e mostram como a tecnologia sempre esteve presente na minha vida.
-        </p>
-        <ul class="story-bullets">
-          <li>Participação em comunidades e eventos de tecnologia.</li>
-          <li>Experiências com networking, ecossistema e aprendizagem prática.</li>
-          <li>Experiências que conectam comunidade e aprendizado.</li>
-        </ul>
+        <p>Minha trajetória passa por comunidades, eventos, competições e encontros técnicos. Conheça os registros e as histórias por trás dessas experiências.</p>
+        <a class="story-album-link" href="/sobre/#album">Explorar as 12 fotografias →</a>
       </div>
       <div class="story-preview-photos">
         {storyPreview.map((photo, index) => (
-          <figure class={`mini-memory mini-memory-${index + 1}`}>
+          <a class={`mini-memory mini-memory-${index + 1}`} href="/sobre/#album" aria-label={`Ver álbum: ${photo.title}`}>
             <img src={photo.src} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
-            <figcaption>
+            <div class="mini-caption">
               <span>{photo.tag}</span>
               <strong>{photo.title}</strong>
-            </figcaption>
-          </figure>
+            </div>
+          </a>
         ))}
       </div>
     </div>
