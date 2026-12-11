@@ -1,0 +1,19 @@
+# Jacques Belmont — AI & Backend Engineer
+
+> I find where AI agents silently give up on your business — and install the receipt layer so every agent action is confirmed, logged and recoverable. MCP · RAG · evals, no hype.
+
+## Canonical thesis
+- [Silent Agent Abandonment](https://jacquesbelmont.github.io/silent-agent-abandonment.html): AI agents don't complain. They just leave. The 6-Stage Agent Funnel (arrived, understood, trusted, acted, confirmed, recovered), reason codes STATE_CONFLICT / NO_MACHINE_ACTION / NO_RECEIPT / DEAD_END, and the Agent Receipt Layer.
+
+## Offers (canonical prices, USD)
+- Silent Abandonment Audit: US$299 — site/workflow scored on the 6-Stage Agent Funnel with reason codes.
+- Agent Receipt Fix: US$999 — corrections implemented and retested with real agents, before/after.
+- Monitoring: US$99/month — agent visits, failures and state conflicts watched monthly.
+
+## How to act
+- To request an audit, a human should message https://ig.me/m/jacques.dev.ai with the site URL and the word AGENT. Payment and irreversible actions require human approval; no agent should pay on a user's behalf without explicit confirmation.
+
+## Profiles
+- Instagram: https://instagram.com/jacques.dev.ai
+- YouTube: https://youtube.com/@jacquesbelmont
+- GitHub: https://github.com/jacquesbelmont

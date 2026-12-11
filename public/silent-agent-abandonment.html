@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silent Agent Abandonment — Jacques Belmont</title>
+<meta name="description" content="AI agents don't complain. They just leave. The sale that dies between intent and confirmation, invisible to human analytics — and the Agent Receipt Layer that fixes it.">
+<style>
+body{font-family:Georgia,serif;max-width:720px;margin:0 auto;padding:48px 20px 80px;line-height:1.65;color:#1a1a1a;background:#fdfdfb}
+h1{font-size:2.4em;line-height:1.15;margin-bottom:.2em}
+.sub{font-size:1.25em;color:#444;font-style:italic}
+h2{margin-top:1.8em;font-size:1.4em}
+code{background:#f0efe9;padding:1px 5px;border-radius:4px;font-size:.9em}
+hr{border:none;border-top:1px solid #ddd;margin:2em 0}
+a{color:#0b5cad}
+.cta{border:1px solid #ddd;border-radius:10px;padding:20px 22px;margin:2em 0;background:#fff}
+.cta a{display:inline-block;margin-top:.4em;font-weight:bold}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Silent Agent Abandonment","description":"AI agents don't complain. They just leave. The sale that dies between intent and confirmation, invisible to human analytics — and the Agent Receipt Layer that fixes it.","datePublished":"2026-12-11","author":{"@type":"Person","name":"Jacques Belmont","jobTitle":"AI & Backend Engineer","sameAs":["https://instagram.com/jacques.dev.ai","https://youtube.com/@jacquesbelmont","https://github.com/jacquesbelmont"]},"about":["AI agents","agent operability","MCP","evals"]}
+</script>
+</head>
+<body>
+<h1>Silent Agent Abandonment</h1>
+<p class="sub">AI agents don&#x27;t complain. They just leave.</p>
+<p><em>By Jacques Belmont — AI &amp; Backend Engineer, Brazil. December 11, 2026.</em></p>
+<hr>
+<p>A human customer who gets stuck complains. They send a WhatsApp message, open a ticket, try another path, call you. You hear about the problem, and sometimes you still save the sale.</p>
+<p>An AI agent who gets stuck does none of that.</p>
+<p>It reads your pages, compares your prices, checks your state — and when something contradicts itself, when the only signup path opens an email app, when there is no confirmation it can show its user, it simply stops. No ticket. No complaint. No signal. It moves to the competitor whose path is deterministic, and your analytics never shows the lost sale.</p>
+<p>I call this <strong>Silent Agent Abandonment</strong>: the sale that dies between intent and confirmation, invisibly, because the buyer was not human.</p>
+<h2>Why nobody sees it</h2>
+<p>Our measurement was built for humans in browsers. Known bots are excluded from analytics automatically, and you cannot see how much was excluded. Agents that operate a real browser are counted as people, with nothing to mark them. Agents that fetch pages without executing JavaScript never fire the tag at all — their visit exists only in server logs nobody reads.</p>
+<p>So a business can be losing agent-driven sales every day while every dashboard says nothing happened. The failure is silent on both sides: the agent does not report it, and the store cannot see it.</p>
+<h2>Agents don&#x27;t abandon carts. They fail integration tests.</h2>
+<p>A human abandons because of distraction, doubt, or price. An agent has none of those states. It is not persuaded by urgency, copy, or a beautiful button. When an agent leaves, something was technically unresolvable:</p>
+<ul>
+<li><strong>Ambiguity is an exit, not friction.</strong> One page says &quot;limited spots&quot;, another is selling, a file says &quot;always open&quot;. A human shrugs. An agent&#x27;s confidence drops, and it stops instead of asking.</li>
+<li><strong>There is no workaround.</strong> A <code>mailto:</code> link, an OTP wall, a CAPTCHA, a late-appearing modal, a button without semantic meaning — inconvenient for a human, a wall for an agent.</li>
+<li><strong>No receipt, no action.</strong> If completing a task returns no confirmation ID and no queryable status, the agent cannot prove to its user that it acted. So it avoids acting — or retries and duplicates the order, the signup, the charge.</li>
+<li><strong>A generic error teaches nothing.</strong> A structured error — code, field, next step — lets the agent recover. A mute error ends the sale.</li>
+<li><strong>Anti-bot systems block the customer.</strong> The stack built to keep software out cannot tell a scraper from an agent carrying a wallet.</li>
+</ul>
+<p>This is not a persuasion problem. It is an engineering problem, and it is diagnosable.</p>
+<h2>The 6-Stage Agent Funnel</h2>
+<p>I test every business the way an agent experiences it, in six stages. Each failure gets a reason code, because &quot;the agent left&quot; is not a diagnosis.</p>
+<ol>
+<li><strong>Arrived</strong> — can the agent reach and read the offer?</li>
+<li><strong>Understood</strong> — is the offer structured, priced, and unambiguous?</li>
+<li><strong>Trusted</strong> — does every page and file tell the same truth about price, stock, and state? <em>(failure: <code>STATE_CONFLICT</code>)</em></li>
+<li><strong>Acted</strong> — is there a real machine action: form, endpoint, tool? <em>(failure: <code>NO_MACHINE_ACTION</code>)</em></li>
+<li><strong>Confirmed</strong> — does the action return an ID and a status the agent can show its user? <em>(failure: <code>NO_RECEIPT</code>)</em></li>
+<li><strong>Recovered</strong> — when something fails, does the error say what to do next, and is a retry safe? <em>(failures: <code>DEAD_END</code>, duplicate writes)</em></li>
+</ol>
+<h2>Case zero: a site agents could read, but could not join</h2>
+<p>The first site I scored is a real book-club community site I work on. It was already ahead of most small businesses: readable by agents, with a structured catalog and prices. It passed stage 1.</p>
+<p>Then it failed everything that matters. One page said spots were limited with a disabled button; another page was selling; the agent-readable file said registration was always open. The waitlist only opened the visitor&#x27;s email app and registered nothing on a server. There was no confirmation ID, no status to query. The catalog even promised an MCP tool that did not exist — a dead end with no structured error and no next step.</p>
+<p>The sale did not die from lack of traffic or weak copy. It died between intent and confirmation, and no report would ever show it.</p>
+<p>That is Silent Agent Abandonment, in miniature, on a site that was trying to do the right thing.</p>
+<h2>The fix: the Agent Receipt Layer</h2>
+<p>Being found by agents is becoming a commodity. Being <em>completable</em> by agents is not. The layer I install has seven parts:</p>
+<ol>
+<li><strong>One canonical truth</strong> — price, stock, and open/closed state identical everywhere an agent reads, with freshness timestamps.</li>
+<li><strong>A real machine action</strong> — signup, quote, order, or booking through a form, endpoint, or MCP tool. Never <code>mailto:</code> only.</li>
+<li><strong>Consent scope</strong> — the agent identifies itself; payment and irreversible actions wait for human approval.</li>
+<li><strong>Idempotency</strong> — retrying never creates two orders, two signups, two charges.</li>
+<li><strong>A receipt</strong> — every completed action returns a confirmation ID and a queryable status.</li>
+<li><strong>Structured errors</strong> — code, field, and next step, so the agent can recover instead of leaving.</li>
+<li><strong>Agent telemetry</strong> — visits and failures by agents logged outside human analytics, so silent abandonment becomes visible and measurable.</li>
+</ol>
+<h2>What I do</h2>
+<p>I find where AI agents silently give up on your business — and install the receipt layer so every agent action is confirmed, logged, and recoverable.</p>
+<ul>
+<li><strong>Silent Abandonment Audit — US$299</strong> — your business scored on the 6-Stage Agent Funnel, with reason codes and the exact points where agents leave.</li>
+<li><strong>Agent Receipt Fix — US$999</strong> — the corrections implemented and retested with real agents, before and after on screen.</li>
+<li><strong>Monitoring — US$99/month</strong> — agent visits, failures, and state conflicts watched monthly, because silent abandonment returns every time a page changes.</li>
+</ul>
+<div class="cta">
+<p><strong>Want your site scored?</strong> Send me your URL with the word <code>AGENT</code> and I will tell you which stage your agents are dying at.</p>
+<a href="https://ig.me/m/jacques.dev.ai">Message @jacques.dev.ai on Instagram →</a>
+</div>
+<p>Agencies sell being cited by AI. Platforms sell permission. I sell seeing the sale that died without making a sound — and preventing the next one.</p>
+<p><strong>AI agents don&#x27;t complain. They just leave. Make sure they don&#x27;t leave you.</strong></p>
+<p>— Jacques Belmont, <a href="https://instagram.com/jacques.dev.ai">@jacques.dev.ai</a> · <a href="https://youtube.com/@jacquesbelmont">YouTube</a> · <a href="https://github.com/jacquesbelmont">GitHub</a></p>
+<hr>
+<p class="sub">References</p>
+<ul>
+<li>Measuring AI shopping visits that GA4 can&#x27;t identify — <a href="https://www.digitalapplied.com/blog/measure-ai-shopping-agent-visits-ga4">https://www.digitalapplied.com/blog/measure-ai-shopping-agent-visits-ga4</a></li>
+<li>Why Google Analytics can&#x27;t see AI bots — <a href="https://tollbit.com/blog/why-google-analytics-cant-see-ai-bots">https://tollbit.com/blog/why-google-analytics-cant-see-ai-bots</a></li>
+<li>Your bot protection is working. That is the problem. — <a href="https://presenc.ai/blog/bot-protection-is-blocking-your-best-customer">https://presenc.ai/blog/bot-protection-is-blocking-your-best-customer</a></li>
+</ul>
+</body>
+</html>
